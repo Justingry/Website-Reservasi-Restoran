@@ -1,0 +1,355 @@
+/* ==========================================================================
+   Grand Table — Fine Dining Homepage Stylesheet
+   Dipisahkan dari index.php sesuai struktur folder Website-Reservasi-Restoran
+   ========================================================================== */
+
+:root {
+  --bg-dark: #07080a;
+  --gold-main: #cbb279;
+  --gold-light: #e7d4a5;
+  --gold-deep: #a5894f;
+  --text-ivory: #f5f2eb;
+  --ink-dark: #0b0c0f;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-dark);
+  color: var(--text-ivory);
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Background Foto + Overlay Tipis (Disesuaikan dengan Kecerahan Figma)
+   -------------------------------------------------------------------------- */
+.hero-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url('foto/image 1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.03);
+  filter: brightness(0.92) contrast(1.03);
+  animation: bgSlowZoom 1.8s var(--ease-luxury) forwards;
+}
+
+.hero-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  /* Overlay tipis agar warna hidangan tetap terlihat hangat seperti di Figma */
+  background: radial-gradient(
+    circle at 55% 52%,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.48) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Navbar Atas
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(6, 6, 8, 0.58) 0%, rgba(6, 6, 8, 0.18) 100%);
+  backdrop-filter: blur(4px);
+  border-bottom: 1.5px solid rgba(203, 178, 121, 0.78);
+  animation: navFadeIn 0.8s var(--ease-luxury) both;
+}
+
+.navbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.35s var(--ease-luxury), opacity 0.35s ease;
+}
+
+.nav-brand:hover {
+  transform: scale(1.03);
+  opacity: 0.92;
+}
+
+.nav-logo {
+  height: 54px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+/* Hover MENUS & ACCOUNT: Garis bawah dari kiri ke kanan */
+.nav-item {
+  position: relative;
+  text-decoration: none;
+  color: var(--text-ivory);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold-main), var(--gold-light));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-luxury);
+}
+
+.nav-item:hover,
+.nav-item:focus-visible {
+  color: var(--gold-light);
+  outline: none;
+}
+
+.nav-item:hover::after,
+.nav-item:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Tombol BOOK TABLE (Atas & Tengah) + Animasi Hover Mewah
+   -------------------------------------------------------------------------- */
+.btn-book {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--gold-light);
+  border: 2px solid var(--gold-main);
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.32);
+  overflow: hidden;
+  isolation: isolate;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  transition:
+    color 0.38s var(--ease-luxury),
+    border-color 0.38s var(--ease-luxury),
+    transform 0.38s var(--ease-luxury),
+    box-shadow 0.38s var(--ease-luxury);
+}
+
+.btn-book::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-light) 55%, var(--gold-deep) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-luxury);
+}
+
+.btn-book--nav {
+  padding: 11px 24px;
+  font-size: 14px;
+}
+
+.btn-book--hero {
+  padding: 13px 32px;
+  font-size: 14px;
+}
+
+.btn-book__arrow {
+  display: inline-block;
+  font-family: system-ui, sans-serif;
+  font-size: 1.05em;
+  transition: transform 0.35s var(--ease-luxury);
+}
+
+.btn-book:hover,
+.btn-book:focus-visible {
+  color: var(--ink-dark);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(203, 178, 121, 0.32);
+  outline: none;
+}
+
+.btn-book:hover::before,
+.btn-book:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn-book:hover .btn-book__arrow,
+.btn-book:focus-visible .btn-book__arrow {
+  transform: translateX(6px);
+}
+
+.btn-book:active {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Hero Tengah (Pas 1 Layar Penuh Tanpa Scrolling)
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 88px 24px 24px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+}
+
+.hero-logo-wrap {
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  animation: heroFadeUp 1.05s var(--ease-luxury) 0.2s forwards;
+}
+
+.hero-logo {
+  /* Diperkecil sedikit dan dibatasi terhadap tinggi layar agar bebas scroll */
+  width: min(600px, 74vw);
+  max-height: 44vh;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.55));
+}
+
+.hero-cta-wrap {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroFadeUp 0.95s var(--ease-luxury) 0.58s forwards;
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes Animasi Masuk
+   -------------------------------------------------------------------------- */
+@keyframes navFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bgSlowZoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsif untuk Tablet & HP
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .navbar-inner {
+    padding: 12px 20px;
+  }
+
+  .nav-logo {
+    height: 42px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .nav-item {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .btn-book--nav {
+    padding: 9px 16px;
+    font-size: 12px;
+  }
+
+  .hero-content {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-book--nav {
+    display: none;
+  }
+}
+
+@media (max-height: 520px) {
+  html,
+  body {
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg,
+  .navbar,
+  .hero-logo-wrap,
+  .hero-cta-wrap {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
