@@ -38,3 +38,12 @@ create table pembayaran (
     waktu_pembayaran timestamp default current_timestamp,
     foreign key (id_reservasi) references reservasi(id_reservasi)
 );
+
+create table menu (
+    id_menu int auto_increment primary key,
+    nama_menu varchar(100),
+    deskripsi text,
+    harga decimal(12, 2),
+    kategori enum('makanan', 'minuman'),
+    gambar varchar(255)
+)
