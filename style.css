@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Grand Table — Fine Dining Homepage Stylesheet
-   Dipisahkan dari index.php sesuai struktur folder Website-Reservasi-Restoran
+   Grand Table — Fine Dining Master Stylesheet
+   Dipakai oleh index.php, halaman/menu.php, dan halaman/detail_menu.php
    ========================================================================== */
 
 :root {
@@ -9,6 +9,7 @@
   --gold-light: #e7d4a5;
   --gold-deep: #a5894f;
   --text-ivory: #f5f2eb;
+  --text-muted: #c9c4b8;
   --ink-dark: #0b0c0f;
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -31,8 +32,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Izinkan scrolling khusus untuk halaman menu & detail */
+body.page-menu {
+  height: auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(90deg, #040405 0%, #101012 38%, #282829 76%, #454546 100%);
+  background-attachment: fixed;
+}
+
 /* --------------------------------------------------------------------------
-   Background Foto + Overlay Tipis (Disesuaikan dengan Kecerahan Figma)
+   Background Foto + Overlay Tipis (Khusus index.php)
    -------------------------------------------------------------------------- */
 .hero-bg {
   position: fixed;
@@ -51,7 +62,6 @@ body {
   position: fixed;
   inset: 0;
   z-index: 1;
-  /* Overlay tipis agar warna hidangan tetap terlihat hangat seperti di Figma */
   background: radial-gradient(
     circle at 55% 52%,
     rgba(0, 0, 0, 0.18) 0%,
@@ -72,6 +82,11 @@ body {
   backdrop-filter: blur(4px);
   border-bottom: 1.5px solid rgba(203, 178, 121, 0.78);
   animation: navFadeIn 0.8s var(--ease-luxury) both;
+}
+
+.navbar--solid {
+  background: linear-gradient(90deg, rgba(4, 4, 5, 0.94) 0%, rgba(16, 16, 18, 0.92) 55%, rgba(42, 42, 44, 0.88) 100%);
+  backdrop-filter: blur(8px);
 }
 
 .navbar-inner {
@@ -109,7 +124,7 @@ body {
   gap: 36px;
 }
 
-/* Hover MENUS & ACCOUNT: Garis bawah dari kiri ke kanan */
+/* Hover & State Aktif MENUS / ACCOUNT: Garis bawah emas kiri ke kanan */
 .nav-item {
   position: relative;
   text-decoration: none;
@@ -135,13 +150,15 @@ body {
 }
 
 .nav-item:hover,
-.nav-item:focus-visible {
+.nav-item:focus-visible,
+.nav-item.active {
   color: var(--gold-light);
   outline: none;
 }
 
 .nav-item:hover::after,
-.nav-item:focus-visible::after {
+.nav-item:focus-visible::after,
+.nav-item.active::after {
   transform: scaleX(1);
 }
 
@@ -222,7 +239,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Hero Tengah (Pas 1 Layar Penuh Tanpa Scrolling)
+   Hero Tengah (index.php)
    -------------------------------------------------------------------------- */
 .hero {
   position: relative;
@@ -250,8 +267,7 @@ body {
 }
 
 .hero-logo {
-  /* Diperkecil sedikit dan dibatasi terhadap tinggi layar agar bebas scroll */
-  width: min(600px, 74vw);
+  width: min(390px, 74vw);
   max-height: 44vh;
   height: auto;
   display: block;
@@ -266,7 +282,302 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Keyframes Animasi Masuk
+   Halaman Menu (halaman/menu.php) — Sesuai Desain Menu - User.jpg
+   -------------------------------------------------------------------------- */
+.menu-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 124px 36px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.menu-alert {
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  background: rgba(127, 29, 29, 0.35);
+  color: #fecaca;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  text-align: center;
+}
+
+.menu-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.menu-section-title {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-ivory);
+  text-align: center;
+  animation: heroFadeUp 0.8s var(--ease-luxury) both;
+}
+
+.menu-empty {
+  font-family: system-ui, sans-serif;
+  color: var(--text-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.menu-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 20px 28px;
+  border-radius: 18px;
+  border: 3px solid rgba(203, 178, 121, 0.72);
+  background: rgba(8, 9, 11, 0.42);
+  backdrop-filter: blur(4px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeUp 0.75s var(--ease-luxury) var(--card-delay, 0s) forwards;
+  transition:
+    transform 0.38s var(--ease-luxury),
+    border-color 0.38s var(--ease-luxury),
+    box-shadow 0.38s var(--ease-luxury),
+    background 0.38s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-light);
+  background: rgba(14, 15, 19, 0.62);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), 0 0 22px rgba(203, 178, 121, 0.16);
+}
+
+.menu-card__img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #141519;
+}
+
+.menu-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease-luxury);
+}
+
+.menu-card:hover .menu-card__img {
+  transform: scale(1.06);
+}
+
+.menu-card__title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: var(--text-ivory);
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tombol MORE INFO -> (Selaras dengan BOOK TABLE ->) */
+.btn-more-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-main);
+  background: rgba(10, 10, 12, 0.4);
+  color: var(--gold-light);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.35s var(--ease-luxury),
+    border-color 0.35s var(--ease-luxury),
+    transform 0.35s var(--ease-luxury),
+    box-shadow 0.35s var(--ease-luxury);
+}
+
+.btn-more-info::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-light) 60%, var(--gold-deep) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-luxury);
+}
+
+.btn-more-info__arrow {
+  display: inline-block;
+  font-family: system-ui, sans-serif;
+  font-size: 1.1em;
+  transition: transform 0.32s var(--ease-luxury);
+}
+
+.btn-more-info:hover,
+.btn-more-info:focus-visible {
+  color: var(--ink-dark);
+  border-color: var(--gold-light);
+  box-shadow: 0 6px 20px rgba(203, 178, 121, 0.28);
+  outline: none;
+}
+
+.btn-more-info:hover::before,
+.btn-more-info:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn-more-info:hover .btn-more-info__arrow,
+.btn-more-info:focus-visible .btn-more-info__arrow {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Halaman Detail Menu (halaman/detail_menu.php)
+   -------------------------------------------------------------------------- */
+.detail-page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 124px 32px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  text-decoration: none;
+  color: var(--gold-main);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  transition: color 0.3s ease, transform 0.3s var(--ease-luxury);
+}
+
+.detail-back:hover {
+  color: var(--gold-light);
+  transform: translateX(-4px);
+}
+
+.detail-card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  padding: 36px;
+  border-radius: 22px;
+  border: 2.5px solid rgba(203, 178, 121, 0.7);
+  background: rgba(10, 11, 14, 0.68);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  animation: heroFadeUp 0.8s var(--ease-luxury) both;
+}
+
+.detail-card__media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(203, 178, 121, 0.35);
+  background: #141519;
+}
+
+.detail-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detail-card__badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(203, 178, 121, 0.5);
+  background: rgba(203, 178, 121, 0.12);
+  color: var(--gold-light);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.detail-card__title {
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-ivory);
+  line-height: 1.25;
+}
+
+.detail-card__price {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+}
+
+.detail-card__desc {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.detail-card__actions {
+  margin-top: 10px;
+}
+
+.detail-not-found {
+  padding: 64px 28px;
+  border-radius: 20px;
+  border: 2px solid rgba(203, 178, 121, 0.5);
+  background: rgba(10, 11, 14, 0.6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.detail-not-found p {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes Animasi
    -------------------------------------------------------------------------- */
 @keyframes navFadeIn {
   from {
@@ -282,7 +593,7 @@ body {
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.98);
+    transform: translateY(22px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -302,6 +613,13 @@ body {
 /* --------------------------------------------------------------------------
    Responsif untuk Tablet & HP
    -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
 @media (max-width: 768px) {
   .navbar-inner {
     padding: 12px 20px;
@@ -328,9 +646,24 @@ body {
   .hero-content {
     gap: 22px;
   }
+
+  .menu-page {
+    padding: 104px 20px 60px;
+    gap: 48px;
+  }
+
+  .detail-card {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 24px;
+  }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
   .btn-book--nav {
     display: none;
   }
@@ -347,7 +680,10 @@ body {
   .hero-bg,
   .navbar,
   .hero-logo-wrap,
-  .hero-cta-wrap {
+  .hero-cta-wrap,
+  .menu-card,
+  .menu-section-title,
+  .detail-card {
     animation: none;
     opacity: 1;
     transform: none;
