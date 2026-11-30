@@ -47,3 +47,61 @@ create table menu (
     kategori enum('makanan', 'minuman'),
     gambar varchar(255)
 )
+
+INSERT INTO menu (nama_menu, deskripsi, harga, kategori, gambar) VALUES
+(
+    'Wagyu A5', 
+    'Potongan daging sapi Jepang kualitas tertinggi dengan pola marbling yang padat. Dipanggang sempurna untuk menghasilkan tekstur yang sangat lembut dan lumer di mulut, disajikan bersama saus spesial chef dan sayuran panggang musiman.', 
+    1150000.00, 
+    'makanan', 
+    'foto/wagyu.png'
+),
+(
+    'Sirloin Steak', 
+    'Potongan daging has luar pilihan yang dipanggang sesuai tingkat kematangan favorit Anda. Memiliki keseimbangan rasa daging yang gurih dan tekstur yang juicy, dilengkapi dengan kentang tumbuk lembut serta pilihan saus mushroom atau blackpepper.', 
+    245000.00, 
+    'makanan', 
+    'foto/sirloin.png'
+),
+(
+    'Pasta', 
+    'Pasta al dente yang dimasak dengan saus kaya rasa menggunakan bahan-bahan segar pilihan. Dipadukan dengan taburan keju Parmesan tua dan rempah aromatik untuk cita rasa klasik yang memanjakan lidah.', 
+    120000.00, 
+    'makanan', 
+    'foto/pasta.png'
+),
+(
+    'Foie Gras', 
+    'Hati angsa premium yang dipanggang cepat hingga bagian luarnya keemasan dan renyah, sementara bagian dalamnya tetap lembut serta creamy. Disajikan di atas roti brioche panggang dengan sentuhan saus buah beri untuk menyeimbangkan rasa gurihnya.', 
+    285000.00, 
+    'makanan', 
+    'foto/foieGras.png'
+),
+(
+    'Virgin Mojito', 
+    'Minuman penyegar klasik tanpa alkohol yang memadukan perasan jeruk nipis segar, daun mint yang dihancurkan perlahan, sedikit gula tebu, dan air soda dingin. Memberikan sensasi segar seketika di setiap tegukan.', 
+    55000.00, 
+    'minuman', 
+    'foto/virginMojito.png'
+),
+(
+    'Matcha Latte', 
+    'Bubuk teh hijau matcha murni asal Jepang yang dikocok hingga berbusa halus, lalu dipadukan dengan susu segar yang creamy. Menghadirkan rasa earthy yang autentik dengan sedikit sentuhan manis yang menenangkan.', 
+    55000.00, 
+    'minuman', 
+    'foto/matcha.png'
+),
+(
+    'Americano', 
+    'Racikan espresso dari biji kopi pilihan yang dipadukan dengan air panas atau dingin. Menghasilkan karakter kopi yang bersih, ringan, namun tetap mempertahankan aroma dan cita rasa asli biji kopi yang kuat.', 
+    42000.00, 
+    'minuman', 
+    'foto/americano.png'
+),
+(
+    'Water', 
+    'Air mineral murni yang menyegarkan, tersedia dalam pilihan suhu ruang atau dingin untuk menemani santapan Anda.', 
+    25000.00, 
+    'minuman', 
+    'foto/water.png'
+);
