@@ -1,3 +1,6 @@
+CREATE DATABASE IF NOT EXISTS web_restoran;
+USE web_restoran;
+
 create table user (
     id_user int auto_increment primary key,
     nama_lengkap varchar(100),
@@ -47,6 +50,10 @@ create table menu (
     kategori enum('makanan', 'minuman'),
     gambar varchar(255)
 )
+
+INSERT INTO user (nama_lengkap, email, password, role) VALUES
+('Admin Restoran', 'admin@restoran.com', 'admin123', 'admin'),
+('Pelanggan Contoh', 'pelanggan@restoran.com', 'pelanggan123', 'pelanggan');
 
 INSERT INTO menu (nama_menu, deskripsi, harga, kategori, gambar) VALUES
 (
