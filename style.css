@@ -387,6 +387,59 @@ body.page-menu {
   box-shadow: 0 0 0 3px rgba(203, 178, 121, 0.28);
 }
 
+.auth-password-wrap {
+  position: relative;
+}
+
+.auth-input--password {
+  padding-right: 46px;
+}
+
+.auth-input--password::-ms-reveal,
+.auth-input--password::-ms-clear {
+  display: none;
+}
+
+.auth-eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #52525b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.auth-eye-btn:hover {
+  color: #18181b;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.auth-eye-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.auth-eye-btn .icon-eye-off {
+  display: none;
+}
+
+.auth-eye-btn.is-visible .icon-eye {
+  display: none;
+}
+
+.auth-eye-btn.is-visible .icon-eye-off {
+  display: block;
+}
+
 .auth-actions {
   display: flex;
   justify-content: center;
