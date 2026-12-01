@@ -51,6 +51,21 @@ create table menu (
     gambar varchar(255)
 )
 
+INSERT INTO meja (nomor_meja, kapasitas, nominal_dp) VALUES
+(001, 2, 30000.00),
+(002, 2, 30000.00),
+(003, 2, 30000.00),
+(004, 4, 50000.00),
+(005, 4, 50000.00),
+(006, 4, 50000.00),
+(007, 6, 70000.00),
+(008, 6, 70000.00),
+(009, 6, 70000.00),
+(010, 8, 100000.00),
+(011, 8, 100000.00),
+(012, 8, 100000.00);
+
+
 INSERT INTO user (nama_lengkap, email, password, role) VALUES
 ('Admin Restoran', 'admin@restoran.com', 'admin123', 'admin'),
 ('Pelanggan Contoh', 'pelanggan@restoran.com', 'pelanggan123', 'pelanggan');
