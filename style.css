@@ -1,6 +1,6 @@
 /* ==========================================================================
    Grand Table — Fine Dining Master Stylesheet
-   Dipakai oleh index.php, halaman/menu.php, dan halaman/detail_menu.php
+   Dipakai oleh index.php, menu.php, detail_menu.php, login.php, register.php
    ========================================================================== */
 
 :root {
@@ -36,7 +36,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Kunci 1 layar penuh hanya untuk index.php (tanpa class page-menu) */
+/* Kunci 1 layar penuh hanya untuk index.php dan halaman auth */
 body:not(.page-menu) {
   height: 100vh;
   height: 100dvh;
@@ -54,7 +54,7 @@ body.page-menu {
 }
 
 /* --------------------------------------------------------------------------
-   Background Foto + Overlay Tipis (Khusus index.php)
+   Background Foto + Overlay Tipis (index.php, login.php, register.php)
    -------------------------------------------------------------------------- */
 .hero-bg {
   position: fixed;
@@ -290,6 +290,185 @@ body.page-menu {
   opacity: 0;
   transform: translateY(18px);
   animation: heroFadeUp 0.95s var(--ease-luxury) 0.58s forwards;
+}
+
+/* --------------------------------------------------------------------------
+   Halaman Login & Register (halaman/login.php & halaman/register.php)
+   -------------------------------------------------------------------------- */
+.auth-wrapper {
+  position: relative;
+  z-index: 10;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 14px;
+}
+
+.auth-card {
+  width: min(460px, 92vw);
+  padding: 46px 46px 42px;
+  border-radius: 16px;
+  background: rgba(6, 6, 8, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  animation: heroFadeUp 0.85s var(--ease-luxury) both;
+}
+
+.auth-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-ivory);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.auth-alert {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.auth-alert--error {
+  background: rgba(153, 27, 27, 0.45);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+}
+
+.auth-alert--success {
+  background: rgba(6, 95, 70, 0.45);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: #a7f3d0;
+}
+
+.auth-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-field {
+  width: 100%;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: #ffffff;
+  color: #18181b;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.auth-input::placeholder {
+  color: #6b7280;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--gold-main);
+  box-shadow: 0 0 0 3px rgba(203, 178, 121, 0.28);
+}
+
+.auth-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+/* Tombol CONTINUE dengan animasi hover sapuan emas sama seperti BOOK TABLE */
+.btn-continue {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  padding: 13px 40px;
+  border-radius: 10px;
+  border: 2px solid var(--gold-main);
+  background: rgba(8, 8, 10, 0.55);
+  color: var(--text-ivory);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.38s var(--ease-luxury),
+    border-color 0.38s var(--ease-luxury),
+    transform 0.38s var(--ease-luxury),
+    box-shadow 0.38s var(--ease-luxury);
+}
+
+.btn-continue::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-light) 55%, var(--gold-deep) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-luxury);
+}
+
+.btn-continue:hover,
+.btn-continue:focus-visible {
+  color: var(--ink-dark);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(203, 178, 121, 0.32);
+  outline: none;
+}
+
+.btn-continue:hover::before,
+.btn-continue:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn-continue:active {
+  transform: translateY(0);
+}
+
+.auth-footer {
+  width: min(460px, 92vw);
+  text-align: right;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--text-ivory);
+  padding-right: 4px;
+  animation: heroFadeUp 0.9s var(--ease-luxury) 0.15s both;
+}
+
+.auth-footer__link {
+  color: #4f6ef7;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 4px;
+  transition: color 0.25s ease;
+}
+
+.auth-footer__link:hover {
+  color: #8098ff;
+  text-decoration: underline;
 }
 
 /* --------------------------------------------------------------------------
@@ -658,6 +837,10 @@ body.page-menu {
     gap: 22px;
   }
 
+  .auth-card {
+    padding: 36px 26px 32px;
+  }
+
   .menu-page {
     padding: 104px 20px 60px;
     gap: 48px;
@@ -680,7 +863,7 @@ body.page-menu {
   }
 }
 
-@media (max-height: 520px) {
+@media (max-height: 540px) {
   body:not(.page-menu) {
     height: auto;
     overflow-y: auto;
@@ -692,6 +875,8 @@ body.page-menu {
   .navbar,
   .hero-logo-wrap,
   .hero-cta-wrap,
+  .auth-card,
+  .auth-footer,
   .menu-card,
   .menu-section-title,
   .detail-card {
