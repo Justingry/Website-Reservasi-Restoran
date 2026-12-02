@@ -1,7 +1,3 @@
-&lt;div align=&quot;center&quot;&gt;
-
-&lt;img src=&quot;foto/logo_grand_table_transparent.png&quot; alt=&quot;Grand Table Fine Dining Logo&quot; width=&quot;240&quot;&gt;
-
 # Grand Table — Fine Dining Reservation System
 
 **Sistem Reservasi Layanan Restoran Bintang 5 Berbasis Web**  
@@ -14,7 +10,6 @@
 
 [Fitur Utama](#-fitur-utama) • [Struktur Folder](#-struktur-folder) • [Cara Instalasi](#-panduan-instalasi--penggunaan) • [Akses Admin](#-cara-membuat-akun-admin) • [Tim Pengembang](#-tim-pengembang)
 
-&lt;/div&gt;
 
 ---
 
@@ -188,7 +183,3 @@ Proyek ini dikembangkan untuk memenuhi Ujian Akhir Semester mata kuliah **Manaje
 | **Programmer & Database** | Pengembangan frontend/backend PHP, perancangan MySQL, dan pengujian sistem | *Nama Anggota 3* |
 
 ---
-
-&lt;div align=&quot;center&quot;&gt;
-  &lt;sub&gt;Dibuat dengan dedikasi untuk proyek UAS Manajemen Proyek Perangkat Lunak (MPPL) — 2026&lt;/sub&gt;
-&lt;/div&gt;
