@@ -36,9 +36,7 @@ $namaUser   = $isLoggedIn && !empty($_SESSION['nama_lengkap']) ? $_SESSION['nama
 
       <nav class="nav-links" aria-label="Navigasi Utama">
         <a href="halaman/menu.php" class="nav-item">MENUS</a>
-        <a href="halaman/akun.php" class="nav-item">
-          <?php echo htmlspecialchars(strtoupper($namaUser), ENT_QUOTES, 'UTF-8'); ?>
-        </a>
+        <a href="halaman/akun.php" class="nav-item">ACCOUNT</a>
         <a href="halaman/booktable.php" class="btn-book btn-book--nav">
           <span class="btn-book__text">BOOK TABLE</span>
           <span class="btn-book__arrow" aria-hidden="true">&rarr;</span>
