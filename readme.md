@@ -1,7 +1,3 @@
-&lt;div align=&quot;center&quot;&gt;
-
-&lt;img src=&quot;foto/logo_grand_table_transparent.png&quot; alt=&quot;Grand Table Fine Dining Logo&quot; width=&quot;240&quot;&gt;
-
 # Grand Table — Fine Dining Reservation System
 
 **Sistem Reservasi Layanan Restoran Bintang 5 Berbasis Web**  
@@ -14,7 +10,6 @@
 
 [Fitur Utama](#-fitur-utama) • [Struktur Folder](#-struktur-folder) • [Cara Instalasi](#-panduan-instalasi--penggunaan) • [Akses Admin](#-cara-membuat-akun-admin) • [Tim Pengembang](#-tim-pengembang)
 
-&lt;/div&gt;
 
 ---
 
@@ -155,40 +150,3 @@ http://localhost/Website-Reservasi-Restoran/
 
 ---
 
-## Cara Membuat Akun Admin
-
-Karena halaman login memverifikasi kata sandi menggunakan `password_verify()`, akun baru sebaiknya didaftarkan melalui halaman registrasi agar kata sandinya tersimpan sebagai *hash*:
-
-1. Buka `http://localhost/Website-Reservasi-Restoran/halaman/register.php` dan daftarkan akun baru.
-2. Buka **phpMyAdmin** → pilih database **`web_restoran`** → buka tab **SQL**.
-3. Ubah peran akun tersebut menjadi `admin` dengan menjalankan query berikut:
-   ```sql
-   UPDATE user SET role = 'admin' WHERE email = 'email-anda@contoh.com';
-   ```
-4. Login kembali melalui `halaman/login.php`, maka sistem akan otomatis mengarahkan Anda ke **`halaman/admin.php`**.
-
----
-
-## Pemecahan Masalah Singkat
-
-- **Tampilan CSS belum berubah setelah update:** Tekan **`Ctrl + Shift + R`** (Windows) atau **`Cmd + Shift + R`** (Mac) untuk membersihkan *cache* browser.
-- **Gambar menu tidak muncul:** Pastikan nama file gambar di folder `foto/` persis sama (termasuk huruf besar/kecil) dengan isi kolom `gambar` pada tabel `menu`.
-- **Error koneksi MySQL:** Pastikan layanan **MySQL** di XAMPP sudah aktif dan nama database di `koneksi.php` adalah `web_restoran`.
-
----
-
-## Tim Pengembang
-
-Proyek ini dikembangkan untuk memenuhi Ujian Akhir Semester mata kuliah **Manajemen Proyek Perangkat Lunak (MPPL)** — S1 Informatika.
-
-| Peran | Tanggung Jawab Utama | Nama Anggota |
-| :--- | :--- | :--- |
-| **Project Manager** | Perencanaan proyek, jadwal (Gantt Chart), risiko, dan monitoring progres | *Nama Anggota 1* |
-| **User / System Analyst & UI/UX** | Identifikasi kebutuhan restoran, desain Figma, dokumentasi, dan UAT | *Nama Anggota 2* |
-| **Programmer & Database** | Pengembangan frontend/backend PHP, perancangan MySQL, dan pengujian sistem | *Nama Anggota 3* |
-
----
-
-&lt;div align=&quot;center&quot;&gt;
-  &lt;sub&gt;Dibuat dengan dedikasi untuk proyek UAS Manajemen Proyek Perangkat Lunak (MPPL) — 2026&lt;/sub&gt;
-&lt;/div&gt;
