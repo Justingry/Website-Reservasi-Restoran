@@ -1379,3 +1379,208 @@ body.page-menu {
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Halaman Akun (halaman/akun.php) — User, Admin & Belum Punya Akun
+   -------------------------------------------------------------------------- */
+.account-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 112px 24px 48px;
+}
+
+.account-card {
+  width: min(640px, 94vw);
+  border-radius: 16px;
+  border: 1.5px solid rgba(203, 178, 121, 0.68);
+  background: linear-gradient(135deg, rgba(24, 21, 16, 0.88) 0%, rgba(46, 41, 34, 0.82) 55%, rgba(64, 59, 51, 0.78) 100%);
+  backdrop-filter: blur(8px);
+  padding: 44px 46px 38px;
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: heroFadeUp 0.8s var(--ease-luxury) both;
+}
+
+.account-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+}
+
+.account-avatar {
+  width: 122px;
+  height: 122px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account-avatar svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+}
+
+.account-name {
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-ivory);
+  line-height: 1.25;
+}
+
+.account-date-label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.account-date-value {
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-ivory);
+}
+
+.account-role-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.account-role-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  padding: 15px 28px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(203, 178, 121, 0.65);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.account-role-badge--pelanggan {
+  background: rgba(20, 32, 44, 0.92);
+  color: #63a4d4;
+}
+
+.account-role-badge--admin {
+  background: rgba(20, 42, 24, 0.92);
+  color: #5fc468;
+}
+
+.account-action-form {
+  width: 100%;
+}
+
+.btn-account-logout {
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(203, 178, 121, 0.68);
+  background: rgba(36, 22, 24, 0.92);
+  color: #c25b60;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-luxury), box-shadow 0.3s ease;
+}
+
+.btn-account-logout:hover {
+  background: rgba(88, 28, 32, 0.96);
+  color: #fecaca;
+  border-color: #f87171;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(153, 27, 27, 0.35);
+}
+
+.btn-account-login {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 10px;
+  border: 1.5px solid var(--gold-main);
+  background: rgba(18, 18, 16, 0.82);
+  color: var(--gold-light);
+  text-decoration: none;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.38s var(--ease-luxury),
+    border-color 0.38s var(--ease-luxury),
+    transform 0.38s var(--ease-luxury),
+    box-shadow 0.38s var(--ease-luxury);
+}
+
+.btn-account-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-light) 55%, var(--gold-deep) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-luxury);
+}
+
+.btn-account-login:hover,
+.btn-account-login:focus-visible {
+  color: var(--ink-dark);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(203, 178, 121, 0.32);
+  outline: none;
+}
+
+.btn-account-login:hover::before,
+.btn-account-login:focus-visible::before {
+  transform: scaleX(1);
+}
+
+@media (max-width: 600px) {
+  .account-card {
+    padding: 32px 22px 28px;
+    gap: 24px;
+  }
+
+  .account-profile {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .account-info {
+    align-items: center;
+    min-width: 0;
+  }
+
+  .account-avatar {
+    width: 96px;
+    height: 96px;
+  }
+}
