@@ -9,6 +9,8 @@ if (!isset($_SESSION['id_user'])) {
 
 require_once __DIR__ . '/../koneksi.php';
 
+$db       = $conn ?? ($koneksi ?? null);
+$idUser   = (int)$_SESSION['id_user'];
 $roleUser = strtolower(trim($_SESSION['role'] ?? 'pelanggan'));
 $isAdmin  = $roleUser === 'admin';
 
@@ -31,6 +33,63 @@ for ($hour = 11; $hour <= 22; $hour++) {
     $jamSlots[] = sprintf('%02d:00', $hour);
     if ($hour < 22) {
         $jamSlots[] = sprintf('%02d:30', $hour);
+    }
+}
+
+function labelMejaUser(int $jumlahTamu): string
+{
+    $hasil = [];
+    $sisa  = max(1, $jumlahTamu);
+    while ($sisa > 8) {
+        $hasil[] = 8;
+        $sisa   -= 8;
+    }
+    if ($sisa <= 2) {
+        $hasil[] = 2;
+    } elseif ($sisa <= 4) {
+        $hasil[] = 4;
+    } elseif ($sisa <= 6) {
+        $hasil[] = 6;
+    } else {
+        $hasil[] = 8;
+    }
+    return count($hasil) === 1 ? $hasil[0] . ' KURSI' : implode(' + ', $hasil) . ' KURSI';
+}
+
+function formatMetodeUser(?string $metode): string
+{
+    $m = strtolower(trim((string)$metode));
+    if ($m === 'credit_card') return 'CREDIT CARD';
+    if ($m === 'cash') return 'CASH';
+    if ($m === 'transfer') return 'TRANSFER';
+    return $m !== '' ? strtoupper($m) : '-';
+}
+
+// Ambil riwayat & status reservasi terbaru milik user langsung dari database
+$riwayatReservasi = [];
+if ($db instanceof mysqli) {
+    $stmtHist = $db->prepare("
+        SELECT
+            r.kode_booking,
+            r.tanggal_reservasi,
+            r.waktu_reservasi,
+            r.jumlah_tamu,
+            r.status,
+            r.total_harga,
+            p.metode_pembayaran
+        FROM reservasi r
+        LEFT JOIN pembayaran p ON p.id_reservasi = r.id_reservasi
+        WHERE r.id_user = ?
+        ORDER BY r.id_reservasi DESC
+    ");
+    if ($stmtHist) {
+        $stmtHist->bind_param('i', $idUser);
+        $stmtHist->execute();
+        $resHist = $stmtHist->get_result();
+        while ($row = $resHist->fetch_assoc()) {
+            $riwayatReservasi[] = $row;
+        }
+        $stmtHist->close();
     }
 }
 ?>
@@ -70,8 +129,8 @@ for ($hour = 11; $hour <= 22; $hour++) {
     </div>
   </header>
 
-  <!-- Konten Form Book Table -->
-  <main class="book-page">
+  <!-- Konten Form Book Table & Status Reservasi User -->
+  <main class="book-page book-page--stack">
     <section class="book-card" aria-label="Form Reservasi Meja">
       <h1 class="book-card__title">BOOK TABLE</h1>
 
@@ -151,6 +210,68 @@ for ($hour = 11; $hour <= 22; $hour++) {
 
         <button type="submit" class="btn-book-primary">CONTINUE</button>
       </form>
+    </section>
+
+    <!-- Status Reservasi User (Real-Time dari Database) -->
+    <section class="book-card book-card--history" aria-label="Status Reservasi Saya">
+      <div class="book-history__header">
+        <h2 class="book-history__title">STATUS RESERVASI SAYA</h2>
+        <p class="book-history__subtitle">Status diperbarui langsung sesuai konfirmasi dari admin.</p>
+      </div>
+
+      <?php if (empty($riwayatReservasi)): ?>
+        <p class="book-history__empty">Kamu belum memiliki reservasi meja.</p>
+      <?php else: ?>
+        <div class="admin-table-box">
+          <div class="admin-table-wrap">
+            <table class="admin-table admin-table--luxury book-history-table">
+              <thead>
+                <tr>
+                  <th class="col-left">KODE</th>
+                  <th class="col-left">JADWAL &amp; MEJA</th>
+                  <th class="col-center">TAMU</th>
+                  <th class="col-left">METODE &amp; DP</th>
+                  <th class="col-center">STATUS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php foreach ($riwayatReservasi as $item): ?>
+                  <?php
+                    $st = strtolower(trim($item['status'] ?? 'pending'));
+                    if ($st === 'confirmed') {
+                        $stLabel = 'APPROVED';
+                        $stClass = 'user-status-pill--confirmed';
+                    } elseif ($st === 'cancelled') {
+                        $stLabel = 'DITOLAK';
+                        $stClass = 'user-status-pill--cancelled';
+                    } else {
+                        $stLabel = 'TERTAHAN';
+                        $stClass = 'user-status-pill--pending';
+                    }
+                    $tgl = !empty($item['tanggal_reservasi']) ? date('d/m/Y', strtotime($item['tanggal_reservasi'])) : '-';
+                    $jam = !empty($item['waktu_reservasi']) ? str_replace(':', '.', substr($item['waktu_reservasi'], 0, 5)) : '-';
+                  ?>
+                  <tr>
+                    <td class="col-left col-kode"><?php echo htmlspecialchars($item['kode_booking'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td class="col-left">
+                      <div class="cell-primary"><?php echo $tgl; ?> &middot; <?php echo $jam; ?></div>
+                      <div class="cell-sub"><?php echo htmlspecialchars(labelMejaUser((int)$item['jumlah_tamu']), ENT_QUOTES, 'UTF-8'); ?></div>
+                    </td>
+                    <td class="col-center col-tamu"><?php echo (int)$item['jumlah_tamu']; ?></td>
+                    <td class="col-left">
+                      <div class="cell-primary">Rp <?php echo number_format((float)$item['total_harga'], 0, ',', '.'); ?></div>
+                      <div class="cell-sub"><?php echo htmlspecialchars(formatMetodeUser($item['metode_pembayaran'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></div>
+                    </td>
+                    <td class="col-center">
+                      <span class="user-status-pill <?php echo $stClass; ?>"><?php echo $stLabel; ?></span>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      <?php endif; ?>
     </section>
   </main>
 

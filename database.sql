@@ -70,6 +70,38 @@ INSERT INTO user (nama_lengkap, email, password, role) VALUES
 ('Admin Restoran', 'admin@restoran.com', 'admin123', 'admin'),
 ('Pelanggan Contoh', 'pelanggan@restoran.com', 'pelanggan123', 'pelanggan');
 
+INSERT INTO reservasi (kode_booking, id_user, id_meja, tanggal_reservasi, waktu_reservasi, jumlah_tamu, status, total_harga) VALUES
+('GT-20261205-A1B2', 2, 3, '2026-12-05', '19:00:00', 5,  'confirmed', 70000.00),
+('GT-20261205-C3D4', 3, 1, '2026-12-05', '18:30:00', 2,  'pending',   50000.00),
+('GT-20261206-E5F6', 2, 4, '2026-12-06', '19:30:00', 9,  'pending',   150000.00),
+('GT-20261206-G7H8', 3, 2, '2026-12-06', '20:00:00', 4,  'confirmed', 60000.00),
+('GT-20261207-J9K0', 2, 4, '2026-12-07', '13:00:00', 11, 'pending',   160000.00),
+('GT-20261208-L1M2', 3, 3, '2026-12-08', '19:00:00', 6,  'cancelled', 70000.00);
+
+INSERT INTO pembayaran (id_reservasi, nominal_dp, metode_pembayaran, status)
+SELECT
+  id_reservasi,
+  total_harga,
+  CASE
+    WHEN kode_booking LIKE '%A1B2' OR kode_booking LIKE '%E5F6' THEN 'transfer'
+    WHEN kode_booking LIKE '%C3D4' OR kode_booking LIKE '%L1M2' THEN 'cash'
+    ELSE 'credit_card'
+  END,
+  CASE status
+    WHEN 'confirmed' THEN 'paid'
+    WHEN 'cancelled' THEN 'failed'
+    ELSE 'pending'
+  END
+FROM reservasi
+WHERE kode_booking IN (
+  'GT-20261205-A1B2',
+  'GT-20261205-C3D4',
+  'GT-20261206-E5F6',
+  'GT-20261206-G7H8',
+  'GT-20261207-J9K0',
+  'GT-20261208-L1M2'
+);
+
 INSERT INTO menu (nama_menu, deskripsi, harga, kategori, gambar) VALUES
 (
     'Wagyu A5', 
