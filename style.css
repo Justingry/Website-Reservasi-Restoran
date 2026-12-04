@@ -1584,3 +1584,379 @@ body.page-menu {
     height: 96px;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Halaman Book Table & Ringkasan DP (halaman/booktable.php & ringkasan_booking.php)
+   -------------------------------------------------------------------------- */
+.btn-book--active {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 55%, var(--gold-deep) 100%);
+  color: var(--ink-dark);
+  border-color: var(--gold-light);
+  box-shadow: 0 8px 24px rgba(203, 178, 121, 0.32);
+}
+
+.btn-book--active::before {
+  display: none;
+}
+
+.btn-book--active:hover,
+.btn-book--active:focus-visible {
+  color: var(--ink-dark);
+}
+
+.book-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 64px;
+}
+
+.book-card {
+  width: min(760px, 100%);
+  border-radius: 14px;
+  border: 1.5px solid rgba(203, 178, 121, 0.68);
+  background: linear-gradient(135deg, rgba(24, 21, 16, 0.88) 0%, rgba(44, 39, 32, 0.84) 55%, rgba(62, 57, 50, 0.8) 100%);
+  backdrop-filter: blur(8px);
+  padding: 44px 42px 40px;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: heroFadeUp 0.75s var(--ease-luxury) both;
+}
+
+.book-card--summary {
+  width: min(680px, 100%);
+  gap: 28px;
+}
+
+.book-card__title {
+  text-align: center;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-light);
+  margin: 0;
+}
+
+.book-alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  text-align: center;
+}
+
+.book-alert--error {
+  background: rgba(153, 27, 27, 0.48);
+  border: 1px solid rgba(248, 113, 113, 0.6);
+  color: #fecaca;
+}
+
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.book-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.book-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.book-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--gold-main);
+  text-align: center;
+}
+
+.book-label--inline {
+  text-align: left;
+}
+
+.book-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.book-input-wrap--select::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #18181b;
+  pointer-events: none;
+}
+
+.book-control {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: #ffffff;
+  color: #141416;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-control:focus {
+  outline: none;
+  border-color: var(--gold-main);
+  box-shadow: 0 0 0 3px rgba(203, 178, 121, 0.35);
+}
+
+.book-control--select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.book-control--date {
+  cursor: pointer;
+  padding: 0 12px;
+}
+
+.book-payment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 4px;
+}
+
+.book-payment-select {
+  width: 230px;
+  max-width: 100%;
+}
+
+.btn-book-primary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 10px;
+  border: 1.5px solid var(--gold-main);
+  background: rgba(18, 18, 16, 0.72);
+  color: var(--gold-light);
+  text-decoration: none;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.38s var(--ease-luxury),
+    border-color 0.38s var(--ease-luxury),
+    transform 0.38s var(--ease-luxury),
+    box-shadow 0.38s var(--ease-luxury);
+}
+
+.btn-book-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-light) 55%, var(--gold-deep) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-luxury);
+}
+
+.btn-book-primary:hover,
+.btn-book-primary:focus-visible {
+  color: var(--ink-dark);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(203, 178, 121, 0.32);
+  outline: none;
+}
+
+.btn-book-primary:hover::before,
+.btn-book-primary:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Ringkasan DP */
+.summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 4px 6px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.summary-label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--gold-main);
+}
+
+.summary-value {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-ivory);
+  text-align: right;
+}
+
+.summary-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 12px 6px 4px;
+}
+
+.summary-total__label {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-light);
+}
+
+.summary-total__value {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-ivory);
+}
+
+.summary-submit-form {
+  width: 100%;
+}
+
+.book-back-link {
+  display: block;
+  text-align: center;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-top: -12px;
+  transition: color 0.25s ease;
+}
+
+.book-back-link:hover {
+  color: var(--gold-light);
+}
+
+.book-status-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(203, 178, 121, 0.45);
+  background: rgba(14, 14, 16, 0.55);
+}
+
+.book-status-code {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-light);
+}
+
+.book-status-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 179, 8, 0.55);
+  background: rgba(113, 63, 18, 0.45);
+  color: #fde68a;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.book-success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (max-width: 720px) {
+  .book-card {
+    padding: 32px 22px 28px;
+    gap: 24px;
+  }
+
+  .book-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .book-payment-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .book-label--inline {
+    text-align: center;
+  }
+
+  .book-payment-select {
+    width: 100%;
+  }
+
+  .summary-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(203, 178, 121, 0.14);
+  }
+
+  .summary-value {
+    text-align: left;
+  }
+
+  .summary-total {
+    justify-content: space-between;
+  }
+}
