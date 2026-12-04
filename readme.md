@@ -79,11 +79,9 @@ Masuk ke folder `htdocs` (jika menggunakan XAMPP) atau `www` (jika menggunakan L
 
 ```bash
 cd C:\xampp\htdocs
-git clone https://github.com/<username-github>/<nama-repositori>.git Website-Reservasi-Restoran
+git clone https://github.com/Justingry/Website-Reservasi-Restoran
 cd Website-Reservasi-Restoran
 ```
-
-> **Catatan:** Ganti `<username-github>/<nama-repositori>` dengan URL repositori GitHub proyek ini.
 
 ### 2. Nyalakan Apache & MySQL
 
