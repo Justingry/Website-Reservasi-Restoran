@@ -35,7 +35,7 @@ create table pembayaran (
     id_pembayaran int auto_increment primary key,
     id_reservasi int,
     nominal_dp decimal(12, 2),
-    metode_pembayaran enum('transfer', 'cash', 'credit_card'),
+    metode_pembayaran enum('transfer', 'cash', 'credit_card', 'qris'),
     status enum('pending', 'paid', 'failed') default 'pending',
     tanggal_pembayaran timestamp default current_timestamp,
     waktu_pembayaran timestamp default current_timestamp,
