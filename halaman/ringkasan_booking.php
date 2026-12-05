@@ -91,10 +91,10 @@ function alokasiMejaDariDatabase(mysqli $db, array $kombinasi, string $tanggal, 
         $stmtCek->close();
     }
 
-    $mejaTerpilih    = [];
-    $dipakaiDiSesi   = [];
-    $totalDp         = 0.0;
-    $idMejaUtama     = 0;
+    $mejaTerpilih  = [];
+    $dipakaiDiSesi = [];
+    $totalDp       = 0.0;
+    $idMejaUtama   = 0;
 
     foreach ($kombinasi as $kap) {
         $kandidat = $semuaMeja[$kap] ?? [];
@@ -108,8 +108,7 @@ function alokasiMejaDariDatabase(mysqli $db, array $kombinasi, string $tanggal, 
             }
         }
 
-        // Prioritas 2: jika semua meja di slot itu terpakai atau DB hanya punya 1 baris per kapasitas,
-        // tetap ambil referensi meja berkapasitas sama agar DP dan FK id_meja valid
+        // Prioritas 2: jika semua meja di slot itu terpakai atau DB hanya punya 1 baris per kapasitas
         if ($dipilih === null && !empty($kandidat)) {
             $dipilih = $kandidat[0];
         }
@@ -122,7 +121,6 @@ function alokasiMejaDariDatabase(mysqli $db, array $kombinasi, string $tanggal, 
                 $idMejaUtama = $dipilih['id_meja'];
             }
         } else {
-            // Fallback jika tabel meja belum punya kapasitas tersebut
             $dpFallback = $defaultDp[$kap] ?? 70000.00;
             $mejaTerpilih[] = [
                 'id_meja'    => 0,
@@ -134,7 +132,6 @@ function alokasiMejaDariDatabase(mysqli $db, array $kombinasi, string $tanggal, 
         }
     }
 
-    // Jika idMejaUtama masih 0, ambil meja pertama yang tersedia di tabel meja agar FK tidak gagal
     if ($idMejaUtama === 0 && !empty($semuaMeja)) {
         $firstGroup  = reset($semuaMeja);
         $idMejaUtama = $firstGroup[0]['id_meja'] ?? 0;
@@ -178,8 +175,8 @@ for ($h = 11; $h <= 22; $h++) {
 }
 
 $errorMsg      = '';
-$isSuccessPage = (($_GET['status'] ?? '') === 'sukses') && !empty($_SESSION['booking_success']);
-$successData   = $isSuccessPage ? $_SESSION['booking_success'] : null;
+$isSuccessPage = (($_GET['status'] ?? '') === 'sukses');
+$successData   = null;
 
 // 1. Jika datang dari tombol CONTINUE di booktable.php
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'preview_booking') {
@@ -302,7 +299,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'submi
             ];
             unset($_SESSION['booking_draft']);
 
-            header('Location: ringkasan_booking.php?status=sukses');
+            header('Location: ringkasan_booking.php?status=sukses&kode=' . urlencode($kodeBooking));
             exit;
         } catch (Throwable $e) {
             $db->rollback();
@@ -311,7 +308,59 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'submi
     }
 }
 
-// 3. Siapkan data ringkasan untuk ditampilkan sebelum SUBMIT
+// 3. Jika sedang di halaman sukses -> ambil STATUS TERBARU langsung dari database
+if ($isSuccessPage) {
+    $kodeLookup = trim($_GET['kode'] ?? ($_SESSION['booking_success']['kode_booking'] ?? ''));
+
+    if ($kodeLookup !== '') {
+        $stmtLive = $db->prepare(
+            "SELECT
+                r.kode_booking,
+                r.tanggal_reservasi,
+                r.waktu_reservasi,
+                r.jumlah_tamu,
+                r.status,
+                r.total_harga,
+                p.metode_pembayaran
+             FROM reservasi r
+             LEFT JOIN pembayaran p ON p.id_reservasi = r.id_reservasi
+             WHERE r.kode_booking = ?
+             LIMIT 1"
+        );
+        if ($stmtLive) {
+            $stmtLive->bind_param('s', $kodeLookup);
+            $stmtLive->execute();
+            $resLive = $stmtLive->get_result();
+            if ($resLive && $resLive->num_rows === 1) {
+                $rowLive   = $resLive->fetch_assoc();
+                $kombinasi = hitungKombinasiMeja((int)$rowLive['jumlah_tamu']);
+                $labelMeja = count($kombinasi) === 1
+                    ? $kombinasi[0] . ' KURSI'
+                    : implode(' + ', $kombinasi) . ' KURSI';
+
+                $successData = [
+                    'kode_booking'      => $rowLive['kode_booking'],
+                    'tanggal_reservasi' => $rowLive['tanggal_reservasi'],
+                    'waktu_reservasi'   => substr($rowLive['waktu_reservasi'], 0, 5),
+                    'jumlah_tamu'       => (int)$rowLive['jumlah_tamu'],
+                    'label_meja'        => $labelMeja,
+                    'metode_pembayaran' => $rowLive['metode_pembayaran'] ?? 'transfer',
+                    'total_dp'          => (float)$rowLive['total_harga'],
+                    'status'            => strtolower(trim($rowLive['status'] ?? 'pending')),
+                ];
+                $_SESSION['booking_success'] = $successData;
+            }
+            $stmtLive->close();
+        }
+    }
+
+    if (!$successData) {
+        header('Location: booktable.php');
+        exit;
+    }
+}
+
+// 4. Siapkan data ringkasan untuk ditampilkan sebelum SUBMIT
 $draft   = $_SESSION['booking_draft'] ?? null;
 $alokasi = null;
 
@@ -322,6 +371,24 @@ if (!$isSuccessPage) {
     }
     $kombinasi = hitungKombinasiMeja((int)$draft['jumlah_tamu']);
     $alokasi   = alokasiMejaDariDatabase($db, $kombinasi, $draft['tanggal_reservasi'], $draft['waktu_reservasi']);
+}
+
+// Siapkan teks & warna badge status live di halaman sukses
+$statusTitle = 'RESERVASI TERKIRIM';
+$statusBadge = 'STATUS : MENUNGGU KONFIRMASI ADMIN';
+$statusClass = 'user-status-pill--pending';
+
+if ($isSuccessPage && $successData) {
+    $liveSt = strtolower(trim($successData['status'] ?? 'pending'));
+    if ($liveSt === 'confirmed') {
+        $statusTitle = 'RESERVASI DISETUJUI';
+        $statusBadge = 'STATUS : APPROVED';
+        $statusClass = 'user-status-pill--confirmed';
+    } elseif ($liveSt === 'cancelled') {
+        $statusTitle = 'RESERVASI DITOLAK';
+        $statusBadge = 'STATUS : DITOLAK';
+        $statusClass = 'user-status-pill--cancelled';
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -362,13 +429,15 @@ if (!$isSuccessPage) {
 
   <main class="book-page">
     <?php if ($isSuccessPage && $successData): ?>
-      <!-- Tampilan Konfirmasi Berhasil Submit -->
+      <!-- Tampilan Konfirmasi Berhasil Submit (Status Live dari Database) -->
       <section class="book-card book-card--summary" aria-label="Konfirmasi Reservasi Berhasil">
-        <h1 class="book-card__title">RESERVASI TERKIRIM</h1>
+        <h1 class="book-card__title"><?php echo htmlspecialchars($statusTitle, ENT_QUOTES, 'UTF-8'); ?></h1>
 
         <div class="book-status-banner">
           <span class="book-status-code"><?php echo htmlspecialchars($successData['kode_booking'], ENT_QUOTES, 'UTF-8'); ?></span>
-          <span class="book-status-pill">STATUS : MENUNGGU KONFIRMASI ADMIN</span>
+          <span class="book-status-pill <?php echo $statusClass; ?>">
+            <?php echo htmlspecialchars($statusBadge, ENT_QUOTES, 'UTF-8'); ?>
+          </span>
         </div>
 
         <div class="summary-list">
