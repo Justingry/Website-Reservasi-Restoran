@@ -61,9 +61,7 @@ function formatRupiah($angka): string {
 
       <nav class="nav-links" aria-label="Navigasi Utama">
         <a href="menu.php" class="nav-item active" aria-current="page">MENUS</a>
-        <a href="akun.php" class="nav-item">
-          <?php echo htmlspecialchars(strtoupper($namaUser), ENT_QUOTES, 'UTF-8'); ?>
-        </a>
+        <a href="akun.php" class="nav-item">ACCOUNT</a>
         <a href="booktable.php" class="btn-book btn-book--nav">
           <span class="btn-book__text">BOOK TABLE</span>
           <span class="btn-book__arrow" aria-hidden="true">&rarr;</span>
